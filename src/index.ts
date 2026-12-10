@@ -65,6 +65,11 @@ export type {
 export { reportError, reportProfile, reportReleaseOnce, reportSession, requestRoute } from './report.js';
 export type { SessionStatus } from './report.js';
 export { environmentName, projectKey, serviceName } from './config.js';
+// The build-time source-map uploader. Also exported from the `@nightpost/sveltekit/vite`
+// subpath, which is the one a vite.config.ts should import: this module is part of
+// the package root, and the root loads `$env/dynamic/private`.
+export { nightpostSourcemapPlugin } from './sourcemap-plugin.js';
+export type { NightpostSourcemapPluginOptions, NightpostVitePlugin } from './sourcemap-plugin.js';
 
 export function monitorEnabled(): boolean {
 	return monitorEnabledCore(env);
