@@ -1,6 +1,6 @@
 {
   "name": "@nightpost/sveltekit",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "SvelteKit adapter for the Nightpost reporter: sampled request profiles, error reports, deploy markers and cross-service trace context.",
   "license": "MIT",
   "type": "module",
@@ -8,10 +8,11 @@
   "types": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./vite": "./src/sourcemap-plugin.ts"
+    "./vite": "./vite.mjs"
   },
   "scripts": {
     "test": "node --test test/*.test.ts",
+    "build:vite": "esbuild src/sourcemap-plugin.ts --bundle --format=esm --platform=node --outfile=vite.mjs",
     "check": "tsc --noEmit"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
     "@nightpost/js": "file:../nightpost-js",
     "@sveltejs/kit": "^2.0",
     "@types/node": "^26.6.5",
+    "esbuild": "^0.28.2",
     "typescript": "^5.5.0"
   }
 }
