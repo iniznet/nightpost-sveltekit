@@ -1,6 +1,6 @@
 {
   "name": "@nightpost/sveltekit",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "SvelteKit adapter for the Nightpost reporter: sampled request profiles, error reports, deploy markers and cross-service trace context.",
   "license": "MIT",
   "type": "module",
@@ -8,7 +8,10 @@
   "types": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./vite": "./vite.mjs"
+    "./vite": {
+      "types": "./vite.d.mts",
+      "default": "./vite.mjs"
+    }
   },
   "scripts": {
     "test": "node --test test/*.test.ts",
